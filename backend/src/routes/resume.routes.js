@@ -22,11 +22,7 @@ router.post("/", requireAuth, upload.single("resumeFile"), resumeController.uplo
 
 router.use((error, _req, res, next) => {
   if (!(error instanceof multer.MulterError)) {
-    return res.status(400).json({
-      success: false,
-      message: "Unable to process the uploaded file.",
-      errors: [],
-    });
+    return next(error);
   }
 
   const isTooLarge = error.code === "LIMIT_FILE_SIZE";

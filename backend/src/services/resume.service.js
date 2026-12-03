@@ -76,7 +76,7 @@ async function uploadResume({ userId, file, title }) {
       // Preserve the database error if cleanup is not possible.
     }
 
-    if (error.code === "23505" || error.meta?.code === "23505") {
+    if (error.code === "P2002") {
       throw new ResumeError(409, "You already have a resume with this title.");
     }
     throw error;
