@@ -7,6 +7,8 @@ const REMEMBERED_EMAIL_KEY = "careerai_remembered_email";
 type Props = {
   onLogin: (token: string) => void;
   onGoToSignUp?: () => void;
+  sessionMessage?: string | null;
+  onClearSessionMessage?: () => void;
 };
 
 interface FieldErrors {
@@ -14,7 +16,7 @@ interface FieldErrors {
   password?: string;
 }
 
-export function LoginPage({ onLogin, onGoToSignUp }: Props) {
+export function LoginPage({ onLogin, onGoToSignUp, sessionMessage, onClearSessionMessage }: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
@@ -61,6 +63,7 @@ export function LoginPage({ onLogin, onGoToSignUp }: Props) {
     if (isLoading) return;
 
     setServerError(null);
+    onClearSessionMessage?.();
 
     if (!validate()) {
       return;
@@ -98,6 +101,7 @@ export function LoginPage({ onLogin, onGoToSignUp }: Props) {
     }
     if (serverError) {
       setServerError(null);
+    onClearSessionMessage?.();
     }
   }
 
@@ -108,6 +112,7 @@ export function LoginPage({ onLogin, onGoToSignUp }: Props) {
     }
     if (serverError) {
       setServerError(null);
+    onClearSessionMessage?.();
     }
   }
 
@@ -183,14 +188,14 @@ export function LoginPage({ onLogin, onGoToSignUp }: Props) {
             <p className="signin-subtitle">Enter your email and password to access your dashboard.</p>
           </div>
 
-          {serverError && (
+          {(serverError || sessionMessage) && (
             <div className="alert-error" role="alert">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <line x1="12" y1="8" x2="12" y2="12" />
                 <line x1="12" y1="16" x2="12.01" y2="16" />
               </svg>
-              <span>{serverError}</span>
+              <span>{serverError || sessionMessage}</span>
             </div>
           )}
 

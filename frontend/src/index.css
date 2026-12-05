@@ -448,6 +448,12 @@ body {
   cursor: not-allowed;
 }
 
+.upload-dropzone:focus-visible {
+  outline: 2px solid #625cf6;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(98, 92, 246, 0.15);
+}
+
 /* Legacy support classes (kept so dashboard stub or existing elements don't break) */
 .page {
   max-width: 42rem;
